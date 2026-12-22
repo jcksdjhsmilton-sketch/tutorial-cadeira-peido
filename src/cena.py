@@ -222,7 +222,7 @@ def nuvem(c, k):
     if k <= 0: return
     rnd = random.Random(7)
     for i in range(16):
-        d = Vector((rnd.uniform(-1,1),rnd.uniform(-.7,.4),rnd.uniform(-.3,1))).normalized()
+        d = Vector((rnd.uniform(-1,1),rnd.uniform(-.15,.7),rnd.uniform(-.3,1))).normalized()
         p = Vector(c) + d*(.08+.45*ease(k*1.4))*rnd.uniform(.5,1) + Vector((0,0,k*.15))
         r = (.05+.11*ease(k*2.5))*rnd.uniform(.6,1.2)*(1-.3*clamp(k-1))
         ball(I(),p,r,'8fe04a',10,emit=.7,alpha=.33)
@@ -251,7 +251,7 @@ def close(who, dist, lens=55, dz=0.0, lado=0.0):
     camera(h + f*dist + Vector((0,0,.1+dz)), h + Vector((0,0,-.02+dz*.3)), lens)
 
 def larga(u, z=0.0):
-    camera((0,-4.7+.35*u,2.85-z), (0,.25,.98), 40)
+    camera((0,-4.7+.35*u,2.85-z), (0,.25,.98), 36)
 
 def cena(sid, t, dur):
     u = t/dur
@@ -261,12 +261,12 @@ def cena(sid, t, dur):
         ov = {'voce':dict(lift=lift, brow=.3 if k>0 else 0, wide=1.18 if k>0 else 1, pup=.7 if k>0 else 1, look=(math.sin(t*9)*.5,0) if k>0 else (0,0))}
         if k > 0:
             for w in ('vo','tio','tia'): ov[w] = dict(olhar(w,'voce'), wide=1.2, pup=.75, bh=.04)
-        quente(); jantar(t, ov); nuvem((0,.8,.95), k)
+        quente(); jantar(t, ov); nuvem((0,1.15,.7), k)
         larga(u)
-        if 0 < k < .7: camera((0,-4.4,2.75),(0,.3,.98),43,.035*(1-k),t)
+        if 0 < k < .7: camera((0,-4.65,2.82),(0,.25,.98),36,.035*(1-k),t)
     elif sid=='s02':
         quente(); jantar(t, {'voce':dict(look=(.7*math.sin(t*3.2),.6), hp=-.18, hr=.08*math.sin(t*4), brow=.15, bh=.04, hands=[(-.12,-.36,.82+.03*abs(math.sin(t*11))),(.12,-.36,.82+.03*abs(math.cos(t*11)))]), 'vo':olhar('vo','voce'), 'tio':olhar('tio','voce')})
-        nuvem((0,.8,.95), 1+u*.5)
+        nuvem((0,1.3,.8), 1+u*.5)
         camera((0,-1.55+.2*u,1.62),(0,.85,1.3),55)
     elif sid=='s03':
         mundo('b79adf',.9); luz('SUN',(2,-4,3),(0,0,0),1.8)
@@ -294,7 +294,7 @@ def cena(sid, t, dur):
         quente()
         ov = {w:dict(hp=-.65, look=(0,.45), wide=1.15) for w in SEAT}
         jantar(t, ov)
-        camera((0,-2.3+.3*u,4.7-.3*u),(0,.3,.9),42)
+        camera((0,-3.7+.3*u,4.5-.2*u),(0,.3,1.05),37)
     elif sid=='s07':
         quente(); b = math.sin(t*9)*.05 if u>.45 else 0
         jantar(t, {'voce':dict(hp=.45, look=(0,-.6), brow=-.15, lift=abs(b), hands=[(-.3,-.1,.55),(.3,-.1,.55)])})
@@ -325,7 +325,7 @@ def cena(sid, t, dur):
             box(I(),(0,1.55,2.6),(1.6,.06,.52),'f0c040'); box(I(),(0,1.51,2.6),(1.5,.05,.42),'b00f22')
             texto('JULGAMENTO\nDA CADEIRA',(0,1.47,2.6),.155,'ffffff')
             up = ease(t/.7)
-            pessoa('voce',(0,.8,0),0, stand=True, brow=-.3, hands=[(-.55,-.1,1.2+.7*up),(.55,-.1,1.2+.7*up)])
+            pessoa('voce',(0,.8,0),0, stand=True, lift=.32, brow=-.3, hands=[(-.55,-.1,1.45+.7*up),(.55,-.1,1.45+.7*up)])
             camera((0,-4.3+.6*u,1.8),(0,.3,1.6),45)
         else:
             cyl(I(),(.4,-.2,.84),.14,.12,'3a7bd5',1.35); ball(I(),(.4,-.2,.9),(.18,.18,.075),'e9b949')
@@ -388,7 +388,7 @@ def cena(sid, t, dur):
         if k > 0:
             for w in ('voce','tio','tia'): ov[w] = dict(olhar(w,'vo'), wide=1.3, pup=.6, bh=.05)
         quente(); jantar(t, ov)
-        v = Vector(SEAT['vo'][0]); nuvem(v+Vector((0,0,.75)), k)
+        v = Vector(SEAT['vo'][0]); nuvem(v - frente('vo')*.32 + Vector((0,0,.6)), k)
         h = cabeca('vo'); f = Matrix.Rotation(rad(-12),4,'Z') @ frente('vo')
         sh = .045*(1-clamp(k)) if k>0 else 0
         camera(h+f*3.0+Vector((0,0,.45)), h+Vector((0,0,-.28)), 52 if k<0 else 60, sh, t)
@@ -397,13 +397,13 @@ def cena(sid, t, dur):
         v = SEAT['vo'][0]; cadeira(v, SEAT['vo'][1]); pessoa('vo', v, rad(20), hy=rad(35), look=(.5,.45), hp=-.3, wide=1.2, pup=.6, brow=.4)
         ap = .03+.14*abs(math.sin(t*5)) if u>.7 else .16
         pessoa('voce',(-.35,.35,0), rad(-68), stand=True, lift=-.04, lean=rad(14*ease(u*2)), hp=.3, brow=-.3, wide=.95, hands=[(-ap,-.45,1.25),(ap,-.45,1.25)])
-        nuvem((v[0],v[1],.75), 1.3+u*.3)
+        nuvem((v[0]-.32,v[1]+.18,.6), 1.3+u*.3)
         camera((-.55,-3.4+.7*ease(u),1.8),(-.68,.15,1.32),55)
     elif sid=='s19':
         mundo('6a4a90',.8); luz('SUN',(2,-4,3),(0,0,0),1.6)
         ap = .065 + .17*abs(math.cos(math.pi*(u*1.8+.32)))
         pessoa('voce',(0,0,0),0, stand=True, brow=-.18, wide=.9, hp=.08, hands=[(-ap,-.55,1.55),(ap,-.55,1.55)])
-        camera((0,-2.3+.25*u,1.82),(0,-.2,1.68),62)
+        camera((0,-2.3+.25*u,1.82),(0,-.2,1.68),50)
     elif sid=='s20':
         quente(); ov = {}
         for i,w in enumerate(SEAT):
@@ -418,7 +418,7 @@ def cena(sid, t, dur):
         jantar(t, {'voce':dict(look=(0,0), hp=0, wide=1.05+.15*ease((u-.55)*5), hands=[(-.17,-.37,.82),(.19-.12*f,-.33,.82+.4*f)]), 'vo':dict(olhar('vo','voce'), wide=1.2, brow=-.2)})
         h = Vector((.07,.52,1.22*f+.82*(1-f)))
         seg(I(),h,h+Vector((0,.02,.17)),.012,.012,'d8dce8'); ball(I(),h+Vector((0,.02,.18)),.042,'8a4020')
-        nuvem((-1.05,.02,.75), 1.4+u*.3)
+        nuvem((-1.35,.18,.65), 1.4+u*.3)
         camera((0,-1.85+.45*u,1.68),(0,.85,1.33),55)
 
 def limpar():
