@@ -1,0 +1,21 @@
+name: patch
+on:
+  push:
+    paths: ['src/patch.py']
+permissions:
+  contents: write
+  actions: write
+jobs:
+  patch:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          [ -f src/patch.py ] || exit 0
+          python src/patch.py
+          git rm -q src/patch.py
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git commit -qam "aplica ajustes"; git push -q
+          gh workflow run render.yml --ref main
+        env: {GH_TOKEN: "${{ github.token }}"}
