@@ -1,24 +1,24 @@
-run 3
+run 4
 preview: success
-render (4): cancelled
-render (0): cancelled
-render (11): cancelled
-render (5): cancelled
-render (3): cancelled
-render (18): cancelled
-render (16): cancelled
-render (13): cancelled
-render (9): cancelled
-render (1): cancelled
-render (7): cancelled
-render (8): cancelled
-render (19): cancelled
-render (6): failure
-render (12): cancelled
-render (14): cancelled
-render (17): cancelled
-render (10): cancelled
-render (15): cancelled
-render (2): cancelled
+render (3): success
+render (19): success
+render (0): success
+render (6): success
+render (2): success
+render (16): success
+render (4): success
+render (11): success
+render (9): success
+render (17): success
+render (7): success
+render (13): success
+render (8): success
+render (1): success
+render (10): success
+render (5): success
+render (15): success
+render (18): success
+render (14): success
+render (12): success
+publish: success
 report: null
-publish: skipped
