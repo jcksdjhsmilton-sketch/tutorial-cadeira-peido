@@ -68,6 +68,39 @@ def fonte(s):
     return ImageFont.load_default()
 
 def legendas():
+    # tempos reais por palavra (transcrição do MP3 em audio/) quando disponíveis
+    try:
+        palavras = json.load(open('build/words.json'))
+    except Exception:
+        palavras = []
+    if palavras:
+        res = []
+        def norm(s): return s.strip('.,:').lower()
+        i = 0
+        for c in TL['cenas']:
+            ws = c['fala'].split()
+            itens = []
+            for w in ws:
+                # casa a próxima palavra transcrita com a palavra do roteiro;
+                # se o whisper duplicou/omitou uma palavra curta, reaproveita o tempo atual
+                nw = norm(w)
+                j = i
+                while j < len(palavras) and norm(palavras[j]['word']) != nw and not nw.startswith(norm(palavras[j]['word'])):
+                    j += 1
+                if j < len(palavras) and j - i <= 2:
+                    itens.append((w, palavras[j]['start'], palavras[j]['end'])); i = j + 1
+                elif i < len(palavras):
+                    itens.append((w, palavras[i]['start'], palavras[i]['end']))
+                else:
+                    itens.append((w, c['ini'], c['ini'] + c['dur']))
+            blocos = [[]]
+            for it in itens:
+                w = it[0]; b = blocos[-1]
+                if b and (len(b) >= 3 or len(' '.join(x[0] for x in b) + w) > 18 or b[-1][0][-1] in '.,:'):
+                    blocos.append([]); b = blocos[-1]
+                b.append(it)
+            res += blocos
+        return res
     res = []
     for c in TL['cenas']:
         ws = c['fala'].split(); pesos = [len(w)+2+(5 if w[-1] in '.,:' else 0) for w in ws]

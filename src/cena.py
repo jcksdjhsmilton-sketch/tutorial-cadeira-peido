@@ -256,7 +256,7 @@ def larga(u, z=0.0):
 def cena(sid, t, dur):
     u = t/dur
     if sid=='s01':
-        ev = dur*.76; k = (t-ev)/.8
+        ev = dur*.80; k = (t-ev)/.8
         lift = .3*(1-ease((t-.1)/.8))
         ov = {'voce':dict(lift=lift, brow=.3 if k>0 else 0, wide=1.18 if k>0 else 1, pup=.7 if k>0 else 1, look=(math.sin(t*9)*.5,0) if k>0 else (0,0))}
         if k > 0:
@@ -382,7 +382,7 @@ def cena(sid, t, dur):
         box(I(),(0,-.3,.7),(1.7,.5,1.1),'3a2418')
         camera((0,-1.7+.5*u,1.35),(0,.2,1.25),65)
     elif sid=='s17':
-        ev = dur*.45; k = (t-ev)/.8
+        ev = dur*.68; k = (t-ev)/.8
         lift = .38*(1-ease(t/ev))
         ov = {'vo':dict(lift=lift, look=(0,0), wide=1.4 if k>0 else 1, pup=.45 if k>0 else 1, bh=.06 if k>0 else 0, brow=.35 if k>0 else 0)}
         if k > 0:
