@@ -1,0 +1,356 @@
+{
+ "fps": 30,
+ "quadros": 1590,
+ "cenas": [
+  {
+   "id": "s01",
+   "fala": "Se você senta no jantar de família e a cadeira faz barulho de peido,",
+   "ini": 0.0,
+   "dur": 4.566666666666666,
+   "q0": 0,
+   "q1": 137,
+   "sons": [
+    [
+     "ranger",
+     0.08
+    ],
+    [
+     "peido",
+     0.76
+    ]
+   ]
+  },
+  {
+   "id": "s02",
+   "fala": "a maioria das pessoas finge que nada aconteceu.",
+   "ini": 4.566666666666666,
+   "dur": 2.7333333333333334,
+   "q0": 137,
+   "q1": 219,
+   "sons": [
+    [
+     "assobio",
+     0.15
+    ]
+   ]
+  },
+  {
+   "id": "s03",
+   "fala": "Isso é um erro.",
+   "ini": 7.3,
+   "dur": 1.2,
+   "q0": 219,
+   "q1": 255,
+   "sons": [
+    [
+     "boom",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "s04",
+   "fala": "Repara: a sua avó parou de mastigar.",
+   "ini": 8.5,
+   "dur": 2.1666666666666665,
+   "q0": 255,
+   "q1": 320,
+   "sons": [
+    [
+     "ding",
+     0.05
+    ]
+   ]
+  },
+  {
+   "id": "s05",
+   "fala": "Ela tá com o garfo no ar, olhando pra você, tentando entender o que você comeu no almoço.",
+   "ini": 10.666666666666666,
+   "dur": 5.333333333333333,
+   "q0": 320,
+   "q1": 480,
+   "sons": [
+    [
+     "coracao",
+     0.1
+    ],
+    [
+     "coracao",
+     0.4
+    ],
+    [
+     "coracao",
+     0.7
+    ]
+   ]
+  },
+  {
+   "id": "s06",
+   "fala": "São três passos.",
+   "ini": 16.0,
+   "dur": 1.2,
+   "q0": 480,
+   "q1": 516,
+   "sons": [
+    [
+     "boom",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "s07",
+   "fala": "Primeiro, repete o barulho pra provar que foi a cadeira.",
+   "ini": 17.2,
+   "dur": 3.3333333333333335,
+   "q0": 516,
+   "q1": 616,
+   "sons": [
+    [
+     "ranger",
+     0.6
+    ]
+   ]
+  },
+  {
+   "id": "s08",
+   "fala": "Mexe. Mexe de novo. De ladinho. Rebolando.",
+   "ini": 20.533333333333335,
+   "dur": 3.3,
+   "q0": 616,
+   "q1": 715,
+   "sons": [
+    [
+     "ranger",
+     0.02
+    ],
+    [
+     "ranger",
+     0.27
+    ],
+    [
+     "ranger",
+     0.52
+    ],
+    [
+     "ranger",
+     0.77
+    ]
+   ]
+  },
+  {
+   "id": "s09",
+   "fala": "A cadeira fica muda. Justo agora.",
+   "ini": 23.833333333333332,
+   "dur": 1.1,
+   "q0": 715,
+   "q1": 748,
+   "sons": [
+    [
+     "grilo",
+     0.1
+    ]
+   ]
+  },
+  {
+   "id": "s10",
+   "fala": "Segundo, leva a cadeira a julgamento.",
+   "ini": 24.933333333333334,
+   "dur": 2.566666666666667,
+   "q0": 748,
+   "q1": 825,
+   "sons": [
+    [
+     "boom",
+     0
+    ],
+    [
+     "martelo",
+     0.6
+    ]
+   ]
+  },
+  {
+   "id": "s11",
+   "fala": "Em cima da mesa, do lado da farofa.",
+   "ini": 27.5,
+   "dur": 2.1,
+   "q0": 825,
+   "q1": 888,
+   "sons": [
+    [
+     "ding",
+     0.55
+    ]
+   ]
+  },
+  {
+   "id": "s12",
+   "fala": "Seu tio é o juiz. O cachorro é testemunha.",
+   "ini": 29.6,
+   "dur": 2.5,
+   "q0": 888,
+   "q1": 963,
+   "sons": [
+    [
+     "martelo",
+     0.3
+    ],
+    [
+     "latido",
+     0.62
+    ]
+   ]
+  },
+  {
+   "id": "s13",
+   "fala": "Você chora e exige uma confissão.",
+   "ini": 32.1,
+   "dur": 1.9666666666666666,
+   "q0": 963,
+   "q1": 1022,
+   "sons": [
+    [
+     "choro",
+     0.1
+    ]
+   ]
+  },
+  {
+   "id": "s14",
+   "fala": "Se ela não falar nada, interroga todo mundo. Um por um: o tio, a tia, o cachorro.",
+   "ini": 34.06666666666667,
+   "dur": 4.866666666666666,
+   "q0": 1022,
+   "q1": 1168,
+   "sons": [
+    [
+     "clique",
+     0.0
+    ],
+    [
+     "clique",
+     0.58
+    ],
+    [
+     "clique",
+     0.72
+    ],
+    [
+     "latido",
+     0.86
+    ]
+   ]
+  },
+  {
+   "id": "s15",
+   "fala": "Terceiro, troca a sua cadeira pela cadeira da sua avó.",
+   "ini": 38.93333333333333,
+   "dur": 3.2333333333333334,
+   "q0": 1168,
+   "q1": 1265,
+   "sons": [
+    [
+     "passos",
+     0.05
+    ]
+   ]
+  },
+  {
+   "id": "s16",
+   "fala": "E espera.",
+   "ini": 42.166666666666664,
+   "dur": 1.1666666666666667,
+   "q0": 1265,
+   "q1": 1300,
+   "sons": [
+    [
+     "suspense",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "s17",
+   "fala": "Ela senta.",
+   "ini": 43.333333333333336,
+   "dur": 1.9,
+   "q0": 1300,
+   "q1": 1357,
+   "sons": [
+    [
+     "peidao",
+     0.45
+    ]
+   ]
+  },
+  {
+   "id": "s18",
+   "fala": "Aí você levanta, olha no fundo do olho dela e bate palma.",
+   "ini": 45.233333333333334,
+   "dur": 3.6,
+   "q0": 1357,
+   "q1": 1465,
+   "sons": [
+    [
+     "palma",
+     0.8
+    ]
+   ]
+  },
+  {
+   "id": "s19",
+   "fala": "Devagar.",
+   "ini": 48.833333333333336,
+   "dur": 0.9,
+   "q0": 1465,
+   "q1": 1492,
+   "sons": [
+    [
+     "palma",
+     0.1
+    ],
+    [
+     "palma",
+     0.65
+    ]
+   ]
+  },
+  {
+   "id": "s20",
+   "fala": "Depois volta a comer.",
+   "ini": 49.733333333333334,
+   "dur": 1.4,
+   "q0": 1492,
+   "q1": 1534,
+   "sons": [
+    [
+     "talher",
+     0.3
+    ],
+    [
+     "talher",
+     0.7
+    ]
+   ]
+  },
+  {
+   "id": "s21",
+   "fala": "Educadamente.",
+   "ini": 51.13333333333333,
+   "dur": 1.8666666666666667,
+   "q0": 1534,
+   "q1": 1590,
+   "sons": [
+    [
+     "ding",
+     0.4
+    ],
+    [
+     "peido",
+     0.85
+    ]
+   ]
+  }
+ ]
+}
