@@ -1,0 +1,77 @@
+name: render
+on:
+  push:
+    branches: [main]
+    paths: ['src/**', 'audio/**', '.github/workflows/render.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: render
+  cancel-in-progress: true
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: {path: blender, key: blender-4.2.3}
+      - run: bash src/blender.sh && pip install -q numpy pillow
+      - run: |
+          mkdir -p build
+          curl -fsSL https://github.com/google/fonts/raw/main/ofl/archivoblack/ArchivoBlack-Regular.ttf -o build/fonte.ttf || rm -f build/fonte.ttf
+          python src/comum.py
+          ./blender/blender -b --factory-startup --python-exit-code 1 -P src/cena.py -- --preview
+          python src/montar.py --preview
+      - uses: actions/upload-artifact@v4
+        with: {name: base, path: "build/timeline.json\nbuild/fonte.ttf\nbuild/preview.jpg"}
+      - run: bash src/status.sh build/preview.jpg build/timeline.json
+  render:
+    needs: preview
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with: {path: blender, key: blender-4.2.3}
+      - uses: actions/download-artifact@v4
+        with: {name: base, path: build}
+      - run: bash src/blender.sh
+      - run: ./blender/blender -b --factory-startup --python-exit-code 1 -P src/cena.py -- --shard ${{ matrix.shard }} --total 20 > log.txt || (tail -40 log.txt; exit 1)
+      - uses: actions/upload-artifact@v4
+        with: {name: "frames-${{ matrix.shard }}", path: build/frames, retention-days: 3, compression-level: 0}
+  publish:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: base, path: build}
+      - uses: actions/download-artifact@v4
+        with: {pattern: frames-*, path: build/frames, merge-multiple: true}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q numpy pillow
+      - run: python src/montar.py
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: >
+          gh release create "v${{ github.run_number }}" video_sem_legenda.mp4 video_com_legenda.mp4 build/efeitos.wav build/timeline.json
+          --title "Cadeira no jantar v${{ github.run_number }}"
+          --notes "Cenas 3D 1080x1920 30 fps com efeitos sonoros. Sincronizar a voz: veja o README."
+  report:
+    needs: [preview, render, publish]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          J=repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/jobs?per_page=50
+          echo "run ${{ github.run_number }}" > status.md
+          gh api "$J" -q '.jobs[]|"\(.name): \(.conclusion)"' >> status.md
+          for id in $(gh api "$J" -q '.jobs[]|select(.conclusion=="failure")|.id' | head -1); do
+            gh api repos/${{ github.repository }}/actions/jobs/$id/logs | grep -v '^$' | grep -iE -B8 'error|traceback|line [0-9]+' | tail -45 >> status.md || true
+          done
+          bash src/status.sh status.md
